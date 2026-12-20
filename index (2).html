@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoboTech – Future of Robotics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --surface: #171b28;
+      --card: rgba(27, 31, 44, 0.65);
+      --border: rgba(255, 107, 0, 0.22);
+      --orange: #ff6b00;
+      --peach: #ffb693;
+      --text: #e2bfb0;
+      --text-light: #dfe2f3;
+      --muted: #a98a7d;
+      --blue: #0064d3;
+      --on-orange: #351000;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button, input, textarea { font: inherit; }
+    .display { font-family: 'Space Grotesk', 'Inter', sans-serif; font-weight: 700; color: var(--peach); }
+    .eyebrow {
+      font-size: 12px; font-weight: 500; letter-spacing: 1.2px;
+      text-transform: uppercase; color: var(--orange);
+    }
+    .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; width: 100%; }
+    .section { padding: 112px 0; }
+    .section-alt { background: rgba(23, 27, 40, 0.5); }
+    .section-head { text-align: center; max-width: 672px; margin: 0 auto 48px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    .section-head h2 { font-size: 40px; letter-spacing: -0.6px; line-height: 48px; }
+    .section-head p { font-size: 16px; line-height: 24px; }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--orange); color: var(--on-orange);
+      padding: 14px 28px; border-radius: 8px;
+      font-weight: 600; font-size: 14px; letter-spacing: 0.28px;
+      box-shadow: 0 0 9px rgba(255, 107, 0, 0.35);
+      border: none; cursor: pointer; transition: transform .15s ease, filter .15s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-primary:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+    .btn-outline {
+      display: inline-flex; align-items: center;
+      border: 1px solid #0064d3; color: var(--peach);
+      padding: 15px 29px; border-radius: 8px;
+      font-weight: 600; font-size: 14px; letter-spacing: 0.28px;
+      transition: background .15s ease;
+    }
+    .btn-outline:hover { background: rgba(0, 100, 211, 0.12); }
+
+    /* Glass card */
+    .glass {
+      background: var(--card);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(27, 31, 44, 0.8);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 107, 0, 0.12);
+    }
+    .nav-wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 32px; max-width: 1280px; margin: 0 auto;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo svg { width: 24px; height: 32px; color: var(--peach); }
+    .logo span { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.55px; color: var(--peach); }
+    .primary-nav { display: flex; gap: 32px; align-items: center; }
+    .primary-nav a {
+      font-size: 14px; font-weight: 500; letter-spacing: 0.28px; color: var(--text);
+      padding-bottom: 4px; border-bottom: 2px solid transparent; transition: border-color .15s, color .15s;
+    }
+    .primary-nav a:hover { color: var(--peach); border-bottom-color: var(--orange); }
+    .header-cta {
+      background: var(--orange); color: var(--on-orange);
+      padding: 10px 20px; border-radius: 8px;
+      font-size: 14px; font-weight: 600; letter-spacing: 0.28px;
+      box-shadow: 0 0 9px rgba(255, 107, 0, 0.35);
+    }
+    .menu-toggle {
+      display: none; background: none; border: 1px solid var(--border);
+      color: var(--peach); border-radius: 8px; padding: 8px; cursor: pointer;
+    }
+    .menu-toggle svg { width: 22px; height: 22px; }
+
+    /* Hero */
+    .hero {
+      position: relative; overflow: hidden;
+      min-height: 704px; display: flex; align-items: center;
+      padding: 128px 0;
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(90deg, rgba(255, 107, 0, 0.06) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(255, 107, 0, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+      mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    }
+    .orb { position: absolute; border-radius: 9999px; filter: blur(64px); pointer-events: none; }
+    .orb-blue { width: 384px; height: 384px; left: -96px; top: -96px; background: rgba(0, 100, 211, 0.2); }
+    .orb-orange { height: 448px; left: 40%; right: 25%; bottom: 0; background: rgba(255, 107, 0, 0.15); }
+    .hero-grid {
+      position: relative; display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 48px; align-items: center; width: 100%;
+    }
+    .hero-left { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+    .hero-right { grid-column: 8 / span 5; position: relative; display: flex; justify-content: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255, 107, 0, 0.1); border: 1px solid rgba(255, 107, 0, 0.3);
+      padding: 7px 15px; border-radius: 9999px;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.48px; color: var(--orange);
+    }
+    .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+      font-size: 56px; line-height: 64px; letter-spacing: -1.12px; color: var(--peach);
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero p.lead { font-size: 18px; line-height: 28px; max-width: 672px; color: var(--text); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding-top: 8px; }
+
+    .robot-frame {
+      position: relative; width: 100%; max-width: 448px; aspect-ratio: 1 / 1;
+      padding: 9px; border-radius: 12px;
+      background: rgba(27, 31, 44, 0.65); border: 1px solid rgba(255, 107, 0, 0.22);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    }
+    .robot-glow { position: absolute; width: 384px; height: 384px; top: 32px; left: 50%; transform: translateX(-50%); background: rgba(255, 107, 0, 0.2); filter: blur(64px); border-radius: 9999px; pointer-events: none; }
+    .placeholder-art {
+      position: relative; width: 100%; height: 100%; border-radius: 8px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(0, 100, 211, 0.35), transparent 55%),
+        radial-gradient(circle at 75% 80%, rgba(255, 107, 0, 0.3), transparent 55%),
+        linear-gradient(160deg, #111a2e, #0a0e1a);
+    }
+    .placeholder-art svg { width: 45%; height: 45%; color: rgba(255, 182, 147, 0.75); }
+    .placeholder-art::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(0, 100, 211, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 100, 211, 0.12) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px; align-items: center;
+    }
+    .about-visual { grid-column: 1 / span 5; padding: 13px; }
+    .about-visual .placeholder-art { height: 384px; }
+    .about-content { grid-column: 6 / span 7; display: flex; flex-direction: column; gap: 24px; }
+    .about-content h2 { font-size: 40px; line-height: 48px; letter-spacing: -0.6px; font-weight: 600; }
+    .about-content p { font-size: 16px; line-height: 24px; color: var(--text); }
+    .stats { display: flex; gap: 16px; padding-top: 16px; }
+    .stat { flex: 1; padding: 21px; display: flex; flex-direction: column; gap: 4px; }
+    .stat strong { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; line-height: 36px; color: var(--orange); letter-spacing: -0.28px; }
+    .stat span { font-size: 14px; font-weight: 500; letter-spacing: 0.28px; color: var(--text-light); }
+
+    /* Projects */
+    .projects-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 32px;
+      margin-bottom: 48px; flex-wrap: wrap;
+    }
+    .projects-head .titles { display: flex; flex-direction: column; gap: 10px; padding-top: 5px; }
+    .projects-head h2 { font-size: 40px; line-height: 48px; letter-spacing: -0.6px; font-weight: 600; }
+    .projects-head p { max-width: 448px; font-size: 16px; line-height: 24px; }
+    .project-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+    .project-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; padding: 1px;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .project-card:hover { transform: translateY(-4px); border-color: rgba(255, 107, 0, 0.5); }
+    .project-thumb { height: 176px; position: relative; overflow: hidden; border-radius: 11px 11px 0 0; }
+    .project-thumb .placeholder-art { border-radius: 0; }
+    .project-thumb .placeholder-art svg { width: 38%; height: 38%; }
+    .project-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .project-body h3 { font-size: 18px; line-height: 26px; font-weight: 600; color: var(--peach); }
+    .project-body p { font-size: 14px; line-height: 20px; }
+    .project-link {
+      display: inline-flex; align-items: center; gap: 6px; padding: 0 20px 20px;
+      color: var(--orange); font-size: 14px; font-weight: 500; letter-spacing: 0.28px;
+      margin-top: auto;
+    }
+    .project-link svg { width: 16px; height: 16px; }
+
+    /* Technologies */
+    .tech-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; width: 100%; }
+    .tech-card { padding: 21px; display: flex; flex-direction: column; gap: 12px; }
+    .tech-icon {
+      width: 40px; height: 40px; border-radius: 8px;
+      background: rgba(255, 107, 0, 0.1); border: 1px solid rgba(255, 107, 0, 0.3);
+      display: flex; align-items: center; justify-content: center; color: var(--orange);
+    }
+    .tech-icon svg { width: 22px; height: 22px; }
+    .tech-card h3 { font-size: 18px; line-height: 26px; font-weight: 600; color: var(--peach); }
+    .tech-card p { font-size: 14px; line-height: 20px; }
+
+    /* Services */
+    .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: 100%; }
+    .service-card { padding: 29px; display: flex; flex-direction: column; gap: 16px; }
+    .service-icon {
+      width: 48px; height: 48px; border-radius: 8px;
+      background: rgba(255, 107, 0, 0.1); border: 1px solid rgba(255, 107, 0, 0.3);
+      display: flex; align-items: center; justify-content: center; color: var(--orange);
+    }
+    .service-icon svg { width: 24px; height: 24px; }
+    .service-card h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; line-height: 28px; color: var(--peach); }
+    .service-card p { font-size: 16px; line-height: 24px; }
+
+    /* Team */
+    .team-grid { display: flex; gap: 24px; justify-content: center; width: 100%; flex-wrap: wrap; }
+    .team-card {
+      flex: 1 1 0; min-width: 220px; max-width: 286px;
+      padding: 25px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;
+    }
+    .avatar {
+      width: 112px; height: 112px; border-radius: 9999px; overflow: hidden;
+      border: 2px solid rgba(255, 107, 0, 0.4);
+      background: radial-gradient(circle at 35% 30%, rgba(0, 100, 211, 0.5), #111a2e 70%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; color: var(--peach);
+    }
+    .team-info { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+    .team-info h3 { font-size: 18px; line-height: 26px; font-weight: 600; color: var(--peach); }
+    .team-info .role { font-size: 12px; font-weight: 500; letter-spacing: 0.48px; color: var(--orange); }
+    .socials { display: flex; gap: 12px; align-items: center; color: var(--text); }
+    .socials a { display: inline-flex; transition: color .15s; }
+    .socials a:hover { color: var(--orange); }
+
+    /* Contact */
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px;
+      align-items: start; padding-top: 112px;
+    }
+    .contact-info { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 24px; }
+    .contact-info h2 { font-size: 40px; line-height: 48px; letter-spacing: -0.6px; font-weight: 600; }
+    .contact-info > p { font-size: 16px; line-height: 24px; }
+    .contact-items { display: flex; flex-direction: column; gap: 16px; padding-top: 8px; }
+    .contact-item { display: flex; align-items: center; gap: 16px; padding: 17px; }
+    .contact-item .ico {
+      width: 40px; height: 40px; border-radius: 8px; flex-shrink: 0;
+      background: rgba(255, 107, 0, 0.1); border: 1px solid rgba(255, 107, 0, 0.3);
+      display: flex; align-items: center; justify-content: center; color: var(--orange);
+    }
+    .contact-item small { display: block; font-size: 12px; letter-spacing: 0.48px; color: var(--text); }
+    .contact-item strong { font-weight: 400; font-size: 16px; color: var(--peach); }
+    .contact-info .socials { padding-top: 8px; }
+    .contact-info .socials a { width: 40px; height: 40px; justify-content: center; align-items: center; border-radius: 8px; border: 1px solid var(--border); background: var(--card); }
+
+    .contact-form-card { grid-column: 6 / span 7; padding: 33px; display: flex; flex-direction: column; gap: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-row.single { grid-template-columns: 1fr; }
+    .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .field label { font-size: 14px; font-weight: 500; letter-spacing: 0.28px; color: var(--text-light); }
+    .field input {
+      background: var(--bg); border: 1px solid rgba(0, 100, 211, 0.3); border-radius: 8px;
+      padding: 13px 17px; color: var(--text-light); font-size: 16px; width: 100%; outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .field input::placeholder { color: var(--muted); }
+    .field input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0, 100, 211, 0.2); }
+    .form-row.single .field input { max-width: 100%; }
+    .submit-row { padding-top: 8px; display: flex; flex-direction: column; gap: 12px; }
+    .submit-row .btn-primary { width: 100%; justify-content: center; padding: 14px 28px; }
+    .form-status { font-size: 14px; min-height: 20px; text-align: center; }
+    .form-status.success { color: #7fd6a0; }
+    .form-status.error { color: #ff8a80; }
+
+    /* Footer */
+    .site-footer { background: var(--bg); border-top: 1px solid rgba(255, 107, 0, 0.2); }
+    .footer-inner {
+      max-width: 1280px; margin: 0 auto; padding: 48px 32px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap;
+    }
+    .footer-brand { display: flex; flex-direction: column; gap: 12px; max-width: 384px; }
+    .footer-brand .logo span { font-size: 18px; line-height: 26px; }
+    .footer-brand .logo svg { width: 24px; height: 24px; }
+    .footer-brand p { font-size: 14px; line-height: 20px; }
+    .copyright { font-size: 12px; letter-spacing: 0.48px; color: var(--muted); padding-top: 8px; }
+    .footer-links {
+      display: grid; grid-template-columns: repeat(4, auto); gap: 12px 32px;
+    }
+    .footer-links a { font-size: 12px; font-weight: 500; letter-spacing: 0.48px; color: var(--text); transition: color .15s; }
+    .footer-links a:hover { color: var(--orange); }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .primary-nav { gap: 20px; }
+      .hero-left { grid-column: 1 / span 12; }
+      .hero-right { grid-column: 1 / span 12; margin-top: 32px; }
+      .about-visual { grid-column: 1 / span 12; }
+      .about-content { grid-column: 1 / span 12; }
+      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tech-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .contact-info, .contact-form-card { grid-column: 1 / span 12; }
+    }
+
+    @media (max-width: 900px) {
+      .menu-toggle { display: inline-flex; }
+      .primary-nav, .header-cta { display: none; }
+      .primary-nav.open {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(10, 14, 26, 0.97); padding: 20px 32px; border-bottom: 1px solid var(--border);
+      }
+      .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero h1 { font-size: 44px; line-height: 52px; }
+      .section-head h2, .about-content h2, .projects-head h2, .contact-info h2 { font-size: 32px; line-height: 40px; }
+      .stats { flex-wrap: wrap; }
+      .stat { min-width: 140px; }
+    }
+
+    @media (max-width: 640px) {
+      .container, .nav-wrap, .footer-inner { padding-left: 20px; padding-right: 20px; }
+      .nav-wrap { padding-top: 14px; padding-bottom: 14px; }
+      .section { padding: 72px 0; }
+      .hero { min-height: auto; padding: 96px 0 72px; }
+      .hero h1 { font-size: 36px; line-height: 44px; }
+      .hero p.lead { font-size: 16px; line-height: 24px; }
+      .project-grid, .tech-grid, .services-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-grid { padding-top: 72px; }
+      .contact-form-card { padding: 22px; }
+      .footer-links { grid-template-columns: repeat(2, auto); }
+      .team-card { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-robot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9.5" cy="12.5" r="1.2"/><circle cx="14.5" cy="12.5" r="1.2"/><path d="M9 16h6"/><path d="M3 12v3M21 12v3"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v6h-4v-6a2 2 0 0 0-4 0v6h-4v-12h4v2a4 4 0 0 1 2-2z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></symbol>
+    <symbol id="i-phone-chip" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/><path d="M10 7l-2 2 2 2M14 7l2 2-2 2"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/><path d="M2 9a14 14 0 0 1 20 0"/></symbol>
+    <symbol id="i-python" viewBox="0 0 24 24"><path d="M9 3h4a3 3 0 0 1 3 3v3H9a2 2 0 0 0-2 2v1H5a3 3 0 0 1-3-3V7a4 4 0 0 1 4-4z"/><path d="M15 21h-4a3 3 0 0 1-3-3v-3h7a2 2 0 0 0 2-2v-1h2a3 3 0 0 1 3 3v3a4 4 0 0 1-4 4z"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 0V7a3 3 0 0 0-3-3z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 0"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 4v4M8 14h.01M16 14h.01M9 18h6"/></symbol>
+    <symbol id="i-arm" viewBox="0 0 24 24"><path d="M3 21h6l2-6 4-2 4-6"/><circle cx="19" cy="5" r="2"/><path d="M5 21v-3"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-graduation" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-1-2.5c3.5-.4 7-1.7 7-7.5a5.8 5.8 0 0 0-1.6-4 5.4 5.4 0 0 0-.1-4s-1.3-.4-4.2 1.6a14 14 0 0 0-7.6 0C5.4 1.1 4.1 1.5 4.1 1.5a5.4 5.4 0 0 0-.1 4A5.8 5.8 0 0 0 2.4 9.5c0 5.8 3.5 7.1 7 7.5a3 3 0 0 0-.9 2.3V21"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M22.5 6.4a2.8 2.8 0 0 0-2-2C18.8 4 12 4 12 4s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 5.6 2.8 2.8 0 0 0 2 2C5.2 20 12 20 12 20s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-5.6z"/><path d="M9.8 15.5V8.5l6 3.5z"/></symbol>
+  </svg>
+
+  <header class="site-header" id="top">
+    <nav class="nav-wrap" aria-label="Primary">
+      <a href="#top" class="logo" aria-label="RoboTech home">
+        <svg viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="10" width="16" height="14" rx="3"/><path d="M12 10V4"/><circle cx="12" cy="3" r="1.5"/><circle cx="9" cy="16" r="1.5" fill="currentColor"/><circle cx="15" cy="16" r="1.5" fill="currentColor"/><path d="M9 20h6"/>
+        </svg>
+        <span>RoboTech</span>
+      </a>
+      <div class="primary-nav" id="primaryNav">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#technologies">Technologies</a>
+        <a href="#services">Services</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#contact" class="header-cta">Get Started</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg class="icon" id="menuIcon"><use href="#i-menu"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="orb orb-blue" aria-hidden="true"></div>
+      <div class="orb orb-orange" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <span class="badge">AUTONOMOUS INTELLIGENCE &amp; HARDWARE</span>
+            <h1>BUILDING THE FUTURE <span>WITH ROBOTICS</span></h1>
+            <p class="lead">Innovating Tomorrow Through Intelligent Automation and Robotics. We engineer autonomous systems, embedded intelligence, and next-generation machines built for real-world precision.</p>
+            <div class="hero-actions">
+              <a href="#projects" class="btn-primary">Explore Projects <svg class="icon" style="width:18px;height:18px"><use href="#i-arrow-right"/></svg></a>
+              <a href="#contact" class="btn-outline">Get Started</a>
+            </div>
+          </div>
+          <div class="hero-right">
+            <div class="robot-glow" aria-hidden="true"></div>
+            <div class="robot-frame" role="img" aria-label="RoboTech 3D humanoid robot">
+              <div class="placeholder-art">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-robot"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="glass about-visual" role="img" aria-label="RoboTech about visual">
+            <div class="placeholder-art">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-cpu"/></svg>
+            </div>
+          </div>
+          <div class="about-content">
+            <span class="eyebrow">ABOUT ROBOTECH</span>
+            <h2 class="display">Engineering Intelligent Machines for a Smarter World</h2>
+            <p>At RoboTech, our mission is to bridge the gap between artificial intelligence and physical automation. Driven by a passion for precision engineering, embedded systems, and autonomous navigation, we empower industries, researchers, and innovators to build machines that perceive, decide, and act with reliability.</p>
+            <p>Our vision is a future where intelligent robotics seamlessly augments human capability across manufacturing, healthcare, logistics, and education.</p>
+            <div class="stats">
+              <div class="glass stat"><strong>25+</strong><span>Robotics Projects</span></div>
+              <div class="glass stat"><strong>10+</strong><span>Technologies</span></div>
+              <div class="glass stat"><strong>100+</strong><span>Students and Innovators</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="projects-head">
+          <div class="titles">
+            <span class="eyebrow">INNOVATION PORTFOLIO</span>
+            <h2 class="display">Our Robotics Projects</h2>
+          </div>
+          <p>Explore our engineered prototypes spanning autonomous navigation, computer vision, and industrial automation.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="glass project-card">
+            <div>
+              <div class="project-thumb"><div class="placeholder-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><use href="#i-layers"/></svg></div></div>
+              <div class="project-body">
+                <h3>Autonomous Mobile Robot</h3>
+                <p>SLAM-enabled navigation platform with real-time LiDAR mapping and dynamic path planning.</p>
+              </div>
+            </div>
+            <a href="#projects" class="project-link">View Project <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+          </article>
+
+          <article class="glass project-card">
+            <div>
+              <div class="project-thumb"><div class="placeholder-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><use href="#i-wifi"/></svg></div></div>
+              <div class="project-body">
+                <h3>Bluetooth Controlled Robot Car</h3>
+                <p>Low-latency wireless rover controlled via custom mobile telemetry and microcontroller firmware.</p>
+              </div>
+            </div>
+            <a href="#projects" class="project-link">View Project <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+          </article>
+
+          <article class="glass project-card">
+            <div>
+              <div class="project-thumb"><div class="placeholder-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><use href="#i-eye"/></svg></div></div>
+              <div class="project-body">
+                <h3>Obstacle Avoiding Robot</h3>
+                <p>Multi-sensor fusion rover capable of real-time collision avoidance in unstructured environments.</p>
+              </div>
+            </div>
+            <a href="#projects" class="project-link">View Project <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+          </article>
+
+          <article class="glass project-card">
+            <div>
+              <div class="project-thumb"><div class="placeholder-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><use href="#i-arm"/></svg></div></div>
+              <div class="project-body">
+                <h3>Robotic Arm</h3>
+                <p>6-DOF articulated manipulator engineered for high-precision pick-and-place automation.</p>
+              </div>
+            </div>
+            <a href="#projects" class="project-link">View Project <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+          </article>
+
+          <article class="glass project-card">
+            <div>
+              <div class="project-thumb"><div class="placeholder-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><use href="#i-bot"/></svg></div></div>
+              <div class="project-body">
+                <h3>Line Following Robot</h3>
+                <p>PID-tuned optical tracking vehicle designed for rapid automated logistics routing.</p>
+              </div>
+            </div>
+            <a href="#projects" class="project-link">View Project <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+          </article>
+
+          <article class="glass project-card">
+            <div>
+              <div class="project-thumb"><div class="placeholder-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><use href="#i-robot"/></svg></div></div>
+              <div class="project-body">
+                <h3>Humanoid Robot</h3>
+                <p>Bipedal research platform integrating natural gesture synthesis and balanced locomotion.</p>
+              </div>
+            </div>
+            <a href="#projects" class="project-link">View Project <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+          </article>
+
+          <article class="glass project-card">
+            <div>
+              <div class="project-thumb"><div class="placeholder-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><use href="#i-brain"/></svg></div></div>
+              <div class="project-body">
+                <h3>AI-Based Smart Robot</h3>
+                <p>Edge-AI powered assistant featuring real-time object recognition and voice interaction.</p>
+              </div>
+            </div>
+            <a href="#projects" class="project-link">View Project <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+          </article>
+
+          <article class="glass project-card">
+            <div>
+              <div class="project-thumb"><div class="placeholder-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><use href="#i-gear"/></svg></div></div>
+              <div class="project-body">
+                <h3>Industrial Automation Robot</h3>
+                <p>High-throughput automated assembly cell built for 24/7 enterprise manufacturing.</p>
+              </div>
+            </div>
+            <a href="#projects" class="project-link">View Project <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technologies -->
+    <section class="section section-alt" id="technologies">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">CORE STACK</span>
+          <h2 class="display">Technologies We Use</h2>
+          <p>Our hardware and software ecosystem combines industry-standard microcontrollers, edge compute, and modern AI frameworks.</p>
+        </div>
+        <div class="tech-grid">
+          <div class="glass tech-card"><div class="tech-icon"><svg class="icon"><use href="#i-chip"/></svg></div><h3>Arduino</h3><p>Rapid hardware prototyping and real-time actuator control.</p></div>
+          <div class="glass tech-card"><div class="tech-icon"><svg class="icon"><use href="#i-cpu"/></svg></div><h3>ESP32</h3><p>Dual-core wireless microcontrollers for Wi-Fi and BLE telemetry.</p></div>
+          <div class="glass tech-card"><div class="tech-icon"><svg class="icon"><use href="#i-code"/></svg></div><h3>Raspberry Pi</h3><p>Linux-based edge computing for vision and ROS2 nodes.</p></div>
+          <div class="glass tech-card"><div class="tech-icon"><svg class="icon"><use href="#i-code"/></svg></div><h3>C Programming</h3><p>Deterministic, bare-metal firmware for ultra-low latency.</p></div>
+          <div class="glass tech-card"><div class="tech-icon"><svg class="icon"><use href="#i-python"/></svg></div><h3>Python</h3><p>High-level robotics orchestration, data pipelines, and AI.</p></div>
+          <div class="glass tech-card"><div class="tech-icon"><svg class="icon"><use href="#i-phone-chip"/></svg></div><h3>Embedded Systems</h3><p>Custom PCB design, RTOS architecture, and sensor buses.</p></div>
+          <div class="glass tech-card"><div class="tech-icon"><svg class="icon"><use href="#i-wifi"/></svg></div><h3>IoT</h3><p>Connected fleet telemetry, MQTT brokers, and cloud dashboards.</p></div>
+          <div class="glass tech-card"><div class="tech-icon"><svg class="icon"><use href="#i-brain"/></svg></div><h3>Artificial Intelligence</h3><p>Autonomous decision-making and intelligent task planning.</p></div>
+          <div class="glass tech-card"><div class="tech-icon"><svg class="icon"><use href="#i-layers"/></svg></div><h3>Machine Learning</h3><p>Predictive maintenance and adaptive control models.</p></div>
+          <div class="glass tech-card"><div class="tech-icon"><svg class="icon"><use href="#i-eye"/></svg></div><h3>Computer Vision</h3><p>Real-time object detection, depth estimation, and tracking.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">CAPABILITIES</span>
+          <h2 class="display">Our Services</h2>
+          <p>End-to-end engineering services from concept architecture to deployed autonomous systems.</p>
+        </div>
+        <div class="services-grid">
+          <div class="glass service-card"><div class="service-icon"><svg class="icon"><use href="#i-robot"/></svg></div><h3>Robotics Development</h3><p>Custom mechanical design, kinematics, and full-stack autonomous robot prototyping tailored to your operational needs.</p></div>
+          <div class="glass service-card"><div class="service-icon"><svg class="icon"><use href="#i-phone-chip"/></svg></div><h3>Embedded Systems Design</h3><p>Precision PCB layout, microcontroller firmware, and real-time sensor integration for mission-critical hardware.</p></div>
+          <div class="glass service-card"><div class="service-icon"><svg class="icon"><use href="#i-wifi"/></svg></div><h3>IoT Solutions</h3><p>Scalable edge-to-cloud architectures enabling remote monitoring, fleet diagnostics, and automated alerts.</p></div>
+          <div class="glass service-card"><div class="service-icon"><svg class="icon"><use href="#i-arm"/></svg></div><h3>Automation Systems</h3><p>Industrial workflow automation, PLC integration, and robotic workcells that boost throughput and safety.</p></div>
+          <div class="glass service-card"><div class="service-icon"><svg class="icon"><use href="#i-brain"/></svg></div><h3>AI and Machine Learning</h3><p>Custom computer vision, neural perception, and reinforcement learning models deployed directly on edge hardware.</p></div>
+          <div class="glass service-card"><div class="service-icon"><svg class="icon"><use href="#i-graduation"/></svg></div><h3>Robotics Training and Workshops</h3><p>Hands-on bootcamps, university workshops, and corporate upskilling in embedded systems, ROS, and AI robotics.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section section-alt" id="team">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">LEADERSHIP</span>
+          <h2 class="display">Our Team</h2>
+          <p>Meet the engineers, researchers, and innovators driving RoboTech forward.</p>
+        </div>
+        <div class="team-grid">
+          <div class="glass team-card">
+            <div class="avatar" role="img" aria-label="Dr. Ethan Vance">EV</div>
+            <div class="team-info"><h3>Dr. Ethan Vance</h3><span class="role">FOUNDER &amp; CHIEF ROBOTICS ARCHITECT</span></div>
+            <div class="socials">
+              <a href="#team" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+              <a href="mailto:contact@robotech.ai" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
+            </div>
+          </div>
+          <div class="glass team-card">
+            <div class="avatar" role="img" aria-label="Maya Lin">ML</div>
+            <div class="team-info"><h3>Maya Lin</h3><span class="role">HEAD OF AI &amp; COMPUTER VISION</span></div>
+            <div class="socials">
+              <a href="#team" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+              <a href="mailto:contact@robotech.ai" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
+            </div>
+          </div>
+          <div class="glass team-card">
+            <div class="avatar" role="img" aria-label="Liam O'Connor">LO</div>
+            <div class="team-info"><h3>Liam O'Connor</h3><span class="role">LEAD EMBEDDED SYSTEMS ENGINEER</span></div>
+            <div class="socials">
+              <a href="#team" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+              <a href="mailto:contact@robotech.ai" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
+            </div>
+          </div>
+          <div class="glass team-card">
+            <div class="avatar" role="img" aria-label="Sofia Patel">SP</div>
+            <div class="team-info"><h3>Sofia Patel</h3><span class="role">DIRECTOR OF AUTOMATION &amp; TRAINING</span></div>
+            <div class="socials">
+              <a href="#team" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+              <a href="mailto:contact@robotech.ai" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <span class="eyebrow">GET IN TOUCH</span>
+            <h2 class="display">Start Your Robotics Journey</h2>
+            <p>Have a custom automation challenge, research collaboration, or training inquiry? Reach out to our engineering team.</p>
+
+            <div class="contact-items">
+              <div class="glass contact-item">
+                <div class="ico"><svg class="icon"><use href="#i-mail"/></svg></div>
+                <div><small>Email Us</small><strong>contact@robotech.ai</strong></div>
+              </div>
+              <div class="glass contact-item">
+                <div class="ico"><svg class="icon"><use href="#i-phone"/></svg></div>
+                <div><small>Call Us</small><strong>+1 (555) 019-4820</strong></div>
+              </div>
+            </div>
+
+            <div class="socials">
+              <a href="#contact" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+              <a href="#contact" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+              <a href="#contact" aria-label="YouTube"><svg class="icon"><use href="#i-youtube"/></svg></a>
+            </div>
+          </div>
+
+          <form class="glass contact-form-card" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Full Name</label>
+                <input id="name" name="name" type="text" placeholder="Alex Mercer" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" placeholder="alex@enterprise.com" autocomplete="email" required />
+              </div>
+            </div>
+            <div class="form-row single">
+              <div class="field">
+                <label for="phone">Phone Number</label>
+                <input id="phone" name="phone" type="tel" placeholder="+1 (555) 000-0000" autocomplete="tel" required />
+              </div>
+            </div>
+            <div class="submit-row">
+              <button type="submit" class="btn-primary" id="submitBtn">Send Message <svg class="icon" style="width:18px;height:18px"><use href="#i-send"/></svg></button>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="logo">
+          <svg viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="10" width="16" height="14" rx="3"/><path d="M12 10V4"/><circle cx="12" cy="3" r="1.5"/><circle cx="9" cy="16" r="1.5" fill="currentColor"/><circle cx="15" cy="16" r="1.5" fill="currentColor"/><path d="M9 20h6"/>
+          </svg>
+          <span>RoboTech</span>
+        </a>
+        <p>Innovating tomorrow through intelligent automation,<br />embedded systems, and autonomous robotics.</p>
+        <span class="copyright">© 2025 RoboTech. All rights reserved.</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#technologies">Technologies</a>
+        <a href="#services">Services</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact">Privacy Policy</a>
+        <a href="#contact">Terms of Service</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Google Apps Script Web App URL
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz1V9prKyorh3ZFV4n4QcylzmMSy_q01pMz70cLnIckNjPNaVWG7vqKvwixKJAsqy2Xdw/exec";
+
+    const form = document.getElementById("contactForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusEl = document.getElementById("formStatus");
+
+    function showSuccess() {
+      statusEl.className = "form-status success";
+      statusEl.textContent = "Thanks! Your message has been received. We'll be in touch soon.";
+      form.reset();
+      submitBtn.disabled = false;
+    }
+
+    function showError() {
+      statusEl.className = "form-status error";
+      statusEl.textContent = "Something went wrong. Please try again.";
+      submitBtn.disabled = false;
+    }
+
+    // Fallback for pages whose Content Security Policy blocks fetch() to
+    // script.google.com. Sends the same GET request through a hidden iframe.
+    function sendViaIframe(params) {
+      return new Promise(function (resolve, reject) {
+        const iframeName = "gs_submit_frame";
+        let iframe = document.querySelector('iframe[name="' + iframeName + '"]');
+        if (!iframe) {
+          iframe = document.createElement("iframe");
+          iframe.name = iframeName;
+          iframe.style.display = "none";
+          document.body.appendChild(iframe);
+        }
+
+        const tempForm = document.createElement("form");
+        tempForm.method = "GET";
+        tempForm.action = SCRIPT_URL;
+        tempForm.target = iframeName;
+        tempForm.style.display = "none";
+        Object.keys(params).forEach(function (key) {
+          const input = document.createElement("input");
+          input.type = "hidden";
+          input.name = key;
+          input.value = params[key];
+          tempForm.appendChild(input);
+        });
+
+        iframe.onload = function () { resolve(); };
+        iframe.onerror = function () { reject(); };
+        document.body.appendChild(tempForm);
+        tempForm.submit();
+        tempForm.remove();
+      });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
+      if (!name || !email || !phone) {
+        statusEl.className = "form-status error";
+        statusEl.textContent = "Please fill in your name, email and phone number.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      statusEl.className = "form-status";
+      statusEl.textContent = "Sending...";
+
+      const params = { name: name, email: email, phone: phone };
+      const url = SCRIPT_URL + "?" + new URLSearchParams(params);
+
+      fetch(url, { method: "GET", mode: "no-cors" })
+        .then(() => showSuccess())
+        .catch(() => {
+          sendViaIframe(params)
+            .then(() => showSuccess())
+            .catch(() => showError());
+        });
+    });
+
+    // Mobile navigation toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const primaryNav = document.getElementById("primaryNav");
+    const menuIcon = document.getElementById("menuIcon");
+
+    menuToggle.addEventListener("click", function () {
+      const open = primaryNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuIcon.innerHTML = open ? '<use href="#i-close"/>' : '<use href="#i-menu"/>';
+    });
+
+    primaryNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        primaryNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuIcon.innerHTML = '<use href="#i-menu"/>';
+      });
+    });
+  </script>
+</body>
+</html>
